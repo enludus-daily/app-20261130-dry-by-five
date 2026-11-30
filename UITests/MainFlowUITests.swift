@@ -13,10 +13,26 @@ enum MainFlow {
     static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
+    /// 案内 3 ページ → 今日の洗濯 → かかしを選んで 3 列目に置く → ヒント → 干す（UI テストでは 1 日を一気に進めて結果へ）
+    /// → 同じ天気でもう一度 → やめる → ベランダ → 閉じる → 過去の日 → 閉じる → 設定 → 閉じる
     static let steps: [Step] = [
-        .tap("main.increment"),
-        .tap("main.increment"),
-        .tap("main.reset"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardStart"),
+        .tap("main.daily"),
+        .tap("main.tray.scarecrow"),
+        .tap("main.col2"),
+        .tap("main.hint"),
+        .tap("main.start"),
+        .wait(2.5),
+        .tap("main.retry"),
+        .tap("main.quit"),
+        .tap("main.balconies"),
+        .tap("main.close"),
+        .tap("main.days"),
+        .tap("main.close"),
+        .tap("main.settings"),
+        .tap("main.close"),
     ]
 }
 

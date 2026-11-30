@@ -3,15 +3,23 @@
   "products": [
     {
       "type": "NON_CONSUMABLE",
-      "productId": "com.enludus.daily.template.pro",
-      "referenceName": "Pro",
+      "productId": "com.enludus.daily.023.pro",
+      "referenceName": "Dry by Five Pro",
       "price": 480,
       "familySharable": true,
-      "reviewNote": "Pro を買うと、すべての〇〇と詳しい振り返りが使えます。課金の画面は設定 > Pro から開けます。",
+      "reviewNote": "Pro を買うと、ベランダ 21〜50（むずかしい天気）、過去 30 日の天気のやり直し、のんびりモード（雨が弱い）、洗濯物の柄 3 種が使えます。課金の画面は ホーム > 設定 > Pro、または ベランダの一覧の鍵のついたベランダから開けます。",
       "reviewScreenshot": "docs/iap/paywall.png",
       "localizations": [
-        {"locale": "ja", "name": "Pro", "description": "すべての〇〇と詳しい振り返り"},
-        {"locale": "en-US", "name": "Pro", "description": "All 〇〇 and detailed reviews"}
+        {
+          "locale": "ja",
+          "name": "ほしもの日和 Pro",
+          "description": "ベランダ 50・過去 30 日・のんびり・服の柄"
+        },
+        {
+          "locale": "en-US",
+          "name": "Dry by Five Pro",
+          "description": "50 balconies, past 30 days, relaxed mode, patterns"
+        }
       ]
     }
   ]

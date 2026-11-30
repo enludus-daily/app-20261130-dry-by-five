@@ -1,0 +1,35 @@
+{
+  "identifier": "1A5E0023",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "480",
+      "familyShareable": true,
+      "internalID": "D5F00023-0001",
+      "localizations": [
+        {
+          "description": "ベランダ 50・過去 30 日・のんびり・服の柄",
+          "displayName": "ほしもの日和 Pro",
+          "locale": "ja"
+        },
+        {
+          "description": "50 balconies, past 30 days, relaxed mode, patterns",
+          "displayName": "Dry by Five Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.enludus.daily.023.pro",
+      "referenceName": "Dry by Five Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "ja_JP",
+    "_storefront": "JPN"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
