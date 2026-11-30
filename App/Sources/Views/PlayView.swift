@@ -76,6 +76,7 @@ private struct TopBar: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
             .background(RoundedRectangle(cornerRadius: Theme.radiusS).fill(Theme.tag))
+            .layoutPriority(1)
             Spacer(minLength: 4)
             SunCount(value: model.sim.sun)
         }

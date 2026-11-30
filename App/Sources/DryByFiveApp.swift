@@ -77,7 +77,19 @@ struct RootView: View {
 struct WideOverride: ViewModifier {
     let on: Bool
     func body(content: Content) -> some View {
-        if on { content.environment(\.horizontalSizeClass, .regular) } else { content }
+        if on {
+            // CI の Duo は外側の画面（幅 466pt）しか撮れないので、内側に近い幅 820pt で並べて縮めて撮る
+            GeometryReader { geo in
+                let target: CGFloat = 820
+                let scale = geo.size.width / target
+                content
+                    .environment(\.horizontalSizeClass, .regular)
+                    .frame(width: target, height: geo.size.height / scale)
+                    .scaleEffect(scale, anchor: .topLeading)
+            }
+        } else {
+            content
+        }
     }
 }
 

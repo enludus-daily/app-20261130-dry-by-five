@@ -622,6 +622,23 @@ struct BalconyCanvas: View {
             ctx.fill(Path(CGRect(x: x, y: top + 4, width: 3, height: st.h - top - 4)), with: .color(line.opacity(0.35)))
             x += 18
         }
+        // 壁の目地と、手すりに掛けた布団たたき・洗濯かご
+        for k in 1..<3 {
+            let y = top + (st.h - top) * CGFloat(k) / 3
+            ctx.fill(Path(CGRect(x: 0, y: y, width: st.w, height: 1.5)), with: .color(line.opacity(0.25)))
+        }
+        let bx = st.w * 0.8
+        let basket = CGRect(x: bx, y: top - 20, width: st.w * 0.12, height: 22)
+        ctx.fill(Path(roundedRect: basket, cornerRadius: 5), with: .color(Color(hex: 0x6FB7E0)))
+        var weave = Path()
+        var wx = basket.minX + 5
+        while wx < basket.maxX - 3 {
+            weave.move(to: CGPoint(x: wx, y: basket.minY + 4))
+            weave.addLine(to: CGPoint(x: wx, y: basket.maxY - 3))
+            wx += 6
+        }
+        ctx.stroke(weave, with: .color(Color.white.opacity(0.6)), lineWidth: 1.5)
+        ctx.fill(Path(ellipseIn: CGRect(x: basket.minX + 4, y: basket.minY - 6, width: basket.width * 0.5, height: 10)), with: .color(Theme.garment(.towel)))
         // 植木鉢
         let px = st.w * 0.08
         ctx.fill(Path(roundedRect: CGRect(x: px, y: top - 22, width: 20, height: 18), cornerRadius: 3), with: .color(Color(hex: 0xC8683C)))
