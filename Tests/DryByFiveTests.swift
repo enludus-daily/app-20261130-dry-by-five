@@ -138,13 +138,18 @@ struct RuleTests {
     @Test func costsAndRefunds() {
         var sim = Sim(plan: plan())
         #expect(sim.sun == Rules.startSun)
-        #expect(sim.apply(.tool(.fan), at: 0))
-        #expect(!sim.apply(.tool(.fan), at: 1), "光が足りない")
-        #expect(!sim.apply(.tool(.umbrella), at: 0), "枠はふさがっている")
+        let placed = sim.apply(.tool(.fan), at: 0)
+        #expect(placed)
+        let second = sim.apply(.tool(.fan), at: 1)
+        #expect(!second, "光が足りない")
+        let taken = sim.apply(.tool(.umbrella), at: 0)
+        #expect(!taken, "枠はふさがっている")
         sim.remove(at: 0)
         #expect(sim.sun == Rules.startSun - 10 + 5)
-        #expect(sim.apply(.takeIn, at: 1))
-        #expect(!sim.apply(.takeIn, at: 2), "取り込みは 1 日 1 回")
+        let inside = sim.apply(.takeIn, at: 1)
+        #expect(inside)
+        let again = sim.apply(.takeIn, at: 2)
+        #expect(!again, "取り込みは 1 日 1 回")
     }
 
     @Test func sameDateSameWeather() {
