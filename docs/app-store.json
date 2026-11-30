@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "ほしもの日和：洗濯物を守れ",
+  "subtitle": "雨雲・鳥・突風から守る防衛ゲーム",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261130-dry-by-five/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261130-dry-by-five/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "洗濯,洗濯物,タワーディフェンス,防衛,ベランダ,天気,雨,パズル,毎日,ほのぼの,カジュアル,戦略,物干し,晴れ",
+  "promotionalText": "晴れのベランダに、雨雲・鳥・花粉・突風。傘・かかし・扇風機・洗濯ばさみを置いて、夕方 5 時までふかふかに乾かしきろう。天気は毎日かわる。",
+  "description": "朝 9 時に干した洗濯物を、夕方 5 時まで守りきる。晴れの日のベランダが舞台の、3〜4 分で遊べる守りのゲームです。\n\n■ 遊び方\n・空の右から雨雲、鳥、花粉、突風がやってきます\n・物干しざおの上の枠に道具を置いて守ります\n　扇風機：雲を散らし、花粉を飛ばし、乾きを早める\n　かかし：となりの列まで鳥を追いはらう\n　傘：雨を防ぐ。でも日陰になって乾きが遅い\n　洗濯ばさみ：突風で飛ばないように留める\n　取り込む：1 日 1 枚だけ部屋へ\n・道具はお日さまの光で買います。光は時間と、乾いた洗濯物でたまります\n・夕方 5 時に、ふかふかに乾いた枚数で星が付きます\n\n■ 毎日ちがう天気\n・今日の天気はみんな同じ。天気予報を見て、置く場所と時刻を考えよう\n・続けて遊んだ日数と、この 7 日の星が残ります\n・20 のベランダ（マンション・庭のある家・屋上・海辺の宿・山すその家）を、星 3 つで埋めよう\n\n■ Pro（買い切り）\n・ベランダ 50（21〜50 はむずかしい天気）\n・過去 30 日の天気のやり直し\n・のんびりモード（雨が弱い）\n・洗濯物の柄 3 種\n毎日の天気とベランダ 20 は無料のまま遊べます。\n\n■ プライバシー\nアカウント・広告・解析はありません。記録はこの端末の中だけに保存します。",
+  "whatToTest": "ホームの「今日の洗濯を干す」→ 下の道具（扇風機・かかし・傘・洗濯ばさみ・取り込む）を選んで、物干しざおの上の枠をタップして置く → 「干す！」で 9:00 から始まる。×2・×4 で速く、ヒントで次の 1 手が光る。17:00 に結果。設定 > Pro で購入と復元（サンドボックス）。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Dry by Five: Laundry Defense",
+    "subtitle": "Guard laundry from the sky",
+    "keywords": "laundry,tower defense,strategy,weather,rain,balcony,puzzle,daily,casual,cozy,clothesline,sunny",
+    "promotionalText": "Rain clouds, birds, pollen and gusts drift over a sunny balcony. Place fans, scarecrows, umbrellas and clothespins to get it all fluffy and dry by 5 pm.",
+    "description": "Hang your laundry at 9 am. Keep it safe until 5 pm. A cozy 3-minute defense game on a sunny balcony.\n\nHOW TO PLAY\n- Rain clouds, birds, pollen and gusts come in from the right\n- Place tools in the spots above the clothesline\n  Fan: breaks up clouds, blows pollen away, dries faster\n  Scarecrow: chases birds off its column and both neighbors\n  Umbrella: blocks rain, but the shade slows drying\n  Clothespin: holds light clothes against gusts\n  Bring in: take one item inside each day\n- Pay with sunlight, which grows over time and with every dried item\n- At 5 pm, earn stars for everything that's fluffy and dry\n\nNEW WEATHER EVERY DAY\n- Everyone gets the same daily weather. Read the forecast and time your moves\n- Keep your streak and see your stars for the past week\n- Fill 20 balconies with 3 stars: apartments, yards, rooftops, a seaside inn and hillside houses\n\nPRO (ONE-TIME PURCHASE)\n- 50 balconies (21-50 bring tougher weather)\n- Replay the weather of the last 30 days\n- Relaxed mode with lighter rain\n- 3 laundry patterns\nThe daily weather and 20 balconies stay free.\n\nPRIVACY\nNo account, no ads, no analytics. Your records stay on this device."
   }
 }
