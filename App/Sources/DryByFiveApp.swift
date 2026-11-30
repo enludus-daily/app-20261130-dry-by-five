@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct DryByFiveApp: App {
@@ -108,6 +109,8 @@ enum Launch {
     static func makeModel() -> AppModel {
         Lang.forcedJapanese = forcesJapanese
         if isFreshUITest {
+            // シートの出入りの動きを止める（閉じかけのシートの下で、主なボタンが「押せない」と判定されないように）
+            UIView.setAnimationsEnabled(false)
             let model = AppModel(persists: false, now: stageDate())
             model.soundOn = false
             model.calm = true

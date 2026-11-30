@@ -265,6 +265,7 @@ final class AppModel {
         if calm {
             // UI テスト：1 日を一気に進め、少し待って結果へ
             sim.runToEnd()
+            banner = nil
             loop = Task { [weak self] in
                 try? await Task.sleep(for: .milliseconds(1200))
                 self?.finish()
