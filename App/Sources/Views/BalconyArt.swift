@@ -11,13 +11,13 @@ struct Stage {
     var cw: CGFloat { (w - margin * 2) / CGFloat(max(1, columns)) }
     func x(_ c: Int) -> CGFloat { margin + (CGFloat(c) + 0.5) * cw }
     func xUnits(_ u: Double) -> CGFloat { margin + CGFloat(u) * cw }
-    var cloudY: CGFloat { h * 0.14 }
-    var slotY: CGFloat { h * 0.33 }
-    var slotSize: CGFloat { min(cw * 0.84, h * 0.13) }
-    var poleY: CGFloat { h * 0.46 }
-    var garmentH: CGFloat { h * 0.27 }
-    var gaugeY: CGFloat { poleY + garmentH + h * 0.035 }
-    var railTop: CGFloat { h * 0.83 }
+    var cloudY: CGFloat { h * 0.12 }
+    var slotY: CGFloat { h * 0.27 }
+    var slotSize: CGFloat { min(cw * 0.84, h * 0.12) }
+    var poleY: CGFloat { h * 0.395 }
+    var garmentH: CGFloat { h * 0.36 }
+    var gaugeY: CGFloat { poleY + garmentH + h * 0.03 }
+    var railTop: CGFloat { h * 0.875 }
 
     /// 列のタップの範囲（枠から服の下まで）
     func columnRect(_ c: Int) -> CGRect {
@@ -297,7 +297,7 @@ struct BalconyCanvas: View {
         let dry = sim.isDry(c)
         let base = Theme.garment(g)
         // 濡れているほど暗く青く、乾くと明るくふくらむ
-        let wet = mix(base, Color(hex: 0x24456B), 0.42)
+        let wet = mix(base, Color(hex: 0x24456B), 0.3)
         let color = dry ? mix(base, .white, 0.12) : mix(wet, base, r)
         var layer = ctx
         layer.opacity = alpha

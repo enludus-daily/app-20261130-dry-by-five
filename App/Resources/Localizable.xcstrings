@@ -56,6 +56,17 @@
         }
       }
     },
+    "%d 枚飛んだ！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d blown away!"
+          }
+        }
+      }
+    },
     "%d 点": {
       "extractionState": "manual",
       "localizations": {
@@ -425,7 +436,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d needed rewashing"
+            "value": "Rewashed after birds: %d"
           }
         }
       }
@@ -1140,7 +1151,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d blew away in the gust"
+            "value": "Gust took %d away"
           }
         }
       }
@@ -1174,6 +1185,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gust coming! Pin light clothes"
+          }
+        }
+      }
+    },
+    "突風！ 洗濯ばさみのない軽い服が飛んだ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gust! Unpinned light clothes blew away"
           }
         }
       }
@@ -1251,6 +1273,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pollen on %d items"
+          }
+        }
+      }
+    },
+    "花粉が 1 枚に付いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pollen on 1 item"
           }
         }
       }

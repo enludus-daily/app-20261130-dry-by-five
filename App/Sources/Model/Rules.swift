@@ -563,7 +563,7 @@ enum Solver {
         var look = sim
         look.sun = 999
         // 少し先まで見て、最初に置くべきものを探す
-        for ahead in 0...60 {
+        for ahead in 0...Rules.dayLength {
             look.minute = min(Rules.dayLength - 1, sim.minute + ahead)
             if let first = good()(look).first(where: { sim.canApply($0.0, at: $0.1) || sim.tools[$0.1] == nil }) {
                 return first

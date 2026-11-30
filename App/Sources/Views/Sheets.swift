@@ -82,9 +82,9 @@ struct ResultSheet: View {
                 .tagCard()
 
                 VStack(alignment: .leading, spacing: 8) {
-                    line(r.flown == 0, r.flown == 0 ? tr("飛ばされた服はなかった", "Nothing blew away") : trf("突風で %d 枚飛んだ", "%d blew away in the gust", r.flown))
-                    line(r.rewashed == 0, r.rewashed == 0 ? tr("鳥のふんはゼロ", "No bird mess") : trf("ふんで %d 枚洗い直し", "%d needed rewashing", r.rewashed))
-                    line(r.pollen <= 1, r.pollen == 0 ? tr("花粉なし", "Pollen-free") : trf("花粉が %d 枚に付いた", "Pollen on %d items", r.pollen))
+                    line(r.flown == 0, r.flown == 0 ? tr("飛ばされた服はなかった", "Nothing blew away") : trf("突風で %d 枚飛んだ", "Gust took %d away", r.flown))
+                    line(r.rewashed == 0, r.rewashed == 0 ? tr("鳥のふんはゼロ", "No bird mess") : trf("ふんで %d 枚洗い直し", "Rewashed after birds: %d", r.rewashed))
+                    line(r.pollen <= 1, r.pollen == 0 ? tr("花粉なし", "Pollen-free") : (r.pollen == 1 ? tr("花粉が 1 枚に付いた", "Pollen on 1 item") : trf("花粉が %d 枚に付いた", "Pollen on %d items", r.pollen)))
                     Text(advice(r)).font(Theme.label(15, .semibold)).foregroundStyle(Theme.ink).padding(.top, 4)
                         .fixedSize(horizontal: false, vertical: true)
                 }

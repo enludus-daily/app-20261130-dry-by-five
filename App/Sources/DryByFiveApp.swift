@@ -172,14 +172,14 @@ enum Launch {
             // 何も置かずに雨雲が来て、ぬれている
             model.start(plan: model.todayPlan, balcony: model.todayBalcony, run: .daily(model.today))
             let first = model.sim.plan.clouds.first?.start ?? 60
-            model.stage(to: first + 32, policy: { _ in [] })
+            model.stage(to: first + 75, policy: { _ in [] })
             model.phase = .paused
             model.banner = tr("雨！ 傘か扇風機を", "Rain! Umbrella or fan, quick")
         case "gust":
             let b = gustyBalcony()
             let plan = DayPlan.make(seed: b.seed, hard: b.hard)
             model.start(plan: plan, balcony: b, run: .balcony(b.index))
-            model.stage(to: plan.gust.time + 6, policy: Solver.good(pins: false))
+            model.stage(to: plan.gust.time + 5, policy: Solver.good(pins: false))
             model.phase = .running
         case "evening":
             model.start(plan: model.todayPlan, balcony: model.todayBalcony, run: .daily(model.today))

@@ -340,14 +340,18 @@ final class AppModel {
                 pop(c, tr("追いはらった", "Shooed!"), good: true)
             case .flew(let c):
                 flewAt[c] = sim.minute
-                badTick += 1
-                play(.gust)
-                pop(c, tr("飛んだ！", "Blown away!"), good: false)
             case .pollened(let c):
                 pop(c, tr("花粉", "Pollen"), good: false)
             case .cloudGone, .gustPassed:
                 break
             }
+        }
+        let flew = events.compactMap { e -> Int? in if case .flew(let c) = e { return c } else { return nil } }
+        if let first = flew.first {
+            badTick += 1
+            play(.gust)
+            pop(first, flew.count == 1 ? tr("飛んだ！", "Blown away!") : trf("%d 枚飛んだ！", "%d blown away!", flew.count), good: false)
+            banner = tr("突風！ 洗濯ばさみのない軽い服が飛んだ", "Gust! Unpinned light clothes blew away")
         }
         let g = sim.plan.gust
         if g.strength >= 2 && sim.minute == g.time - Rules.gustWarning {

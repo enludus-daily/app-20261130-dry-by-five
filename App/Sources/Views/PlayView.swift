@@ -8,21 +8,28 @@ struct PlayView: View {
     var body: some View {
         Group {
             if sizeClass == .regular {
-                // 広い画面（Duo の内側）：左にベランダ、右に天気予報と道具
-                HStack(spacing: 0) {
-                    VStack(spacing: 0) {
-                        TopBar()
-                        BalconyStage()
+                // 広い画面（Duo の内側）：左にベランダと はじめる、右に天気予報と道具（幅に合わせて右の幅を決める）
+                GeometryReader { geo in
+                    let panel = min(340, max(200, geo.size.width * 0.4))
+                    HStack(spacing: 0) {
+                        VStack(spacing: 0) {
+                            TopBar()
+                            BalconyStage()
+                            Controls()
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 10)
+                                .background(Theme.woodSoft.ignoresSafeArea(edges: .bottom))
+                        }
+                        VStack(spacing: 12) {
+                            ForecastList()
+                            Spacer(minLength: 0)
+                            ToolTray(perRow: panel < 300 ? 3 : 5)
+                        }
+                        .padding(12)
+                        .frame(width: panel)
+                        .background(Theme.woodSoft.ignoresSafeArea(edges: .bottom))
+                        .overlay(alignment: .leading) { Rectangle().fill(Theme.wood).frame(width: 3) }
                     }
-                    VStack(spacing: 12) {
-                        ForecastList()
-                        Spacer(minLength: 0)
-                        ToolTray()
-                        Controls()
-                    }
-                    .padding(16)
-                    .frame(width: 330)
-                    .background(Theme.skyBottom.opacity(0.6))
                 }
             } else {
                 VStack(spacing: 0) {
@@ -117,7 +124,7 @@ private struct BalconyStage: View {
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(Theme.tag))
                         .fixedSize()
-                        .position(x: st.x(p.column), y: st.slotY - st.slotSize * 0.6 - age * 1.6)
+                        .position(x: min(max(st.x(p.column), 50), st.w - 50), y: st.slotY - st.slotSize * 0.6 - age * 1.6 - CGFloat(p.column % 2) * 22)
                         .allowsHitTesting(false)
                 }
                 if let banner = model.banner {
@@ -235,9 +242,10 @@ struct ForecastIcon: View {
 /// 道具の列（木の洗濯ばさみの形の札）
 struct ToolTray: View {
     @Environment(AppModel.self) private var model
+    var perRow = 5
 
     var body: some View {
-        HStack(spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: perRow), spacing: 8) {
             ForEach(TrayItem.all, id: \.self) { item in
                 let chosen = model.selected == item
                 let afford = item == .takeIn ? model.sim.takeInsLeft > 0 : model.sim.canAfford(item)

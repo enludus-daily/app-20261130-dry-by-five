@@ -9,19 +9,23 @@ struct HomeView: View {
         ZStack {
             LinearGradient(colors: [Theme.skyTop, Theme.skyBottom], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             if sizeClass == .regular {
-                HStack(alignment: .top, spacing: 18) {
+                GeometryReader { geo in
+                    let side = min(360, max(230, geo.size.width * 0.5))
                     VStack(spacing: 14) {
                         Header()
-                        Hero().frame(maxHeight: .infinity)
+                        HStack(alignment: .top, spacing: 14) {
+                            Hero().frame(maxHeight: .infinity)
+                            ScrollView {
+                                VStack(spacing: 14) {
+                                    TodayCard()
+                                    StatsCard()
+                                }
+                            }
+                            .frame(width: side)
+                        }
                     }
-                    VStack(spacing: 14) {
-                        TodayCard()
-                        StatsCard()
-                        Spacer(minLength: 0)
-                    }
-                    .frame(width: 330)
+                    .padding(16)
                 }
-                .padding(18)
             } else {
                 ScrollView {
                     VStack(spacing: 14) {
